@@ -1,0 +1,25 @@
+﻿/*
+CREATE PROCEDURE AddRoom
+@RoomNumber int,
+@RoomType nvarchar(50),
+@PricePerNight int,
+@Status nvarchar(50)
+AS
+BEGIN
+INSERT INTO Rooms(RoomNumber,RoomType,PricePerNight,Status)
+VALUES(@RoomNumber,@RoomType,@PricePerNight,@Status)
+END
+*/
+
+CREATE PROCEDURE UpdateRoom
+@Id int,
+@RoomNumber int,
+@RoomType nvarchar(50),
+@PricePerNight int,
+@Status nvarchar(50)
+AS
+BEGIN
+Update Rooms 
+SET RoomNumber = @RoomNumber , RoomType = @RoomType, PricePerNight = @PricePerNight, Status = @Status
+WHERE Id = @Id
+END
